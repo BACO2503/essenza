@@ -24,13 +24,13 @@ function actualizarContador() {
   if (contador) contador.textContent = total;
 }
 
-function agregarAlCarrito(id, presentacion) {
+function agregarAlCarrito(id, presentacion, cantidad = 1) {
   const carrito = leerCarrito();
   const existente = carrito.find(item => item.id === id && item.presentacion === presentacion);
   if (existente) {
-    existente.cantidad += 1;
+    existente.cantidad += cantidad;
   } else {
-    carrito.push({ id: id, presentacion: presentacion, cantidad: 1 });
+    carrito.push({ id: id, presentacion: presentacion, cantidad: cantidad });
   }
   guardarCarrito(carrito);
   actualizarContador();
@@ -39,6 +39,15 @@ function agregarAlCarrito(id, presentacion) {
 // ---------- Utilidades ----------
 function formatoPrecio(numero) {
   return '$' + numero.toLocaleString('es-MX');
+}
+
+// El precio del JSON es el de la presentación de 50 ml.
+// Las demás presentaciones cuestan un múltiplo de ese precio (regla provisional).
+const FACTOR_PRESENTACION = { 50: 1, 100: 1.7 };
+
+function precioPorPresentacion(perfume, ml) {
+  const factor = FACTOR_PRESENTACION[ml] || 1;
+  return Math.round(perfume.precio * factor / 10) * 10; // redondeado a decenas
 }
 
 // Dibujo provisional de un frasco, mientras no haya fotografías reales

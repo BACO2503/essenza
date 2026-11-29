@@ -347,6 +347,94 @@ img, video, svg { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 
+/* ---------- Detalle de perfume ---------- */
+.product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 16px; align-items: start; }
+
+.gallery-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.1 / 1;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.gallery-main svg { height: 75%; width: auto; }
+.gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1.4 / 1;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.thumb svg { height: 70%; width: auto; }
+.thumb.active { border: 2px solid var(--negro); }
+
+.product-info { display: grid; gap: 10px; }
+.product-info h1 { font-size: 42px; font-weight: 700; }
+.product-info p { margin: 0; }
+.meta { color: var(--texto); }
+.price { font-size: 32px; font-weight: 700; color: var(--negro); font-family: "Space Grotesk", Arial, sans-serif; }
+.product-info form { display: grid; gap: 16px; margin-top: 10px; }
+.product-info fieldset { margin: 0; padding: 0; border: 0; }
+.product-info legend { padding: 0; margin-bottom: 6px; font-weight: 600; color: var(--negro); }
+.options { display: flex; gap: 20px; }
+.qty { display: grid; gap: 6px; width: 110px; font-weight: 600; color: var(--negro); }
+.qty input {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.tabs-section { margin-top: 48px; }
+.tabs { display: inline-flex; margin-bottom: 20px; }
+.tabs button {
+  padding: 8px 16px;
+  border: 1px solid var(--negro);
+  background: var(--blanco);
+  color: var(--negro);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tabs button + button { margin-left: -1px; }
+.tabs button:first-child { border-radius: 8px 0 0 8px; }
+.tabs button:last-child { border-radius: 0 8px 8px 0; }
+.tabs button.active { background: var(--azul); font-weight: 600; }
+
+.notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.note { padding: 20px; background: var(--gris-1); border: 1px solid var(--borde); border-radius: var(--radio); }
+.note h3 { font-size: 20px; margin-bottom: 8px; }
+.note ul { margin: 0; padding-left: 18px; }
+.data-table { border-collapse: collapse; width: 100%; max-width: 560px; }
+.data-table th, .data-table td { padding: 10px 14px; border: 1px solid var(--borde); text-align: left; }
+.data-table th { width: 40%; background: var(--gris-1); color: var(--negro); }
+
+.brand { margin-top: 56px; text-align: center; }
+.brand h2, .related h2 { font-size: 30px; margin-bottom: 20px; }
+.brand iframe {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--gris-1);
+}
+.caption { margin: 10px 0 0; font-size: 14px; }
+
+.related { margin-top: 56px; }
+.related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card-mini { text-decoration: none; color: inherit; }
+.card-mini:hover { border-color: var(--negro); }
+.card-mini h3 { font-size: 17px; }
+.card-mini .card-price { margin: 2px 0 0; font-size: 16px; }
+
 /* ---------- Pie de página ---------- */
 .site-footer { background: var(--gris-1); border-top: 1px solid var(--borde); padding: 32px; }
 .footer-grid {
@@ -370,10 +458,12 @@ img, video, svg { max-width: 100%; display: block; }
 /* ---------- Adaptación a pantallas pequeñas ---------- */
 @media (max-width: 1000px) {
   .grid-cards { grid-template-columns: repeat(2, 1fr); }
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 900px) {
   .catalog-layout { grid-template-columns: 1fr; }
+  .product { grid-template-columns: 1fr; gap: 24px; }
   .hero { grid-template-columns: 1fr; padding: 32px 20px; }
   .hero-card { justify-self: stretch; max-width: none; }
   .hero-visual { max-width: none; height: 240px; }
@@ -384,7 +474,8 @@ img, video, svg { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .page { padding: 16px; }
   .page-title { font-size: 30px; }
-  .grid-cards { grid-template-columns: 1fr; }
+  .grid-cards, .related-grid, .notes-grid { grid-template-columns: 1fr; }
+  .product-info h1 { font-size: 34px; }
   .count { margin-left: 0; width: 100%; }
   .site-header { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
   .main-nav { order: 3; width: 100%; margin: 0; }
