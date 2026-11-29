@@ -21,7 +21,6 @@
     <nav class="main-nav" aria-label="Principal">
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="catalogo.html">Catálogo</a>
-      <a href="tienda.html">Tienda</a>
     </nav>
 
     <form class="search" action="catalogo.html" method="get" role="search">
@@ -88,6 +87,39 @@
       </figure>
     </section>
 
+    <!-- Ubicación y contacto de la tienda (los datos vienen de data/tienda.xml) -->
+    <section class="section visit" id="visitanos" aria-labelledby="t-visitanos">
+      <h2 id="t-visitanos">Visítanos</h2>
+
+      <div class="visit-grid">
+        <div class="visit-info">
+          <h3>Tienda Essenza</h3>
+          <dl id="tienda-datos">
+            <dt>Dirección</dt><dd>Cargando…</dd>
+          </dl>
+          <button class="btn btn-light" id="btn-distancia" type="button">¿Qué tan lejos estoy?</button>
+          <p class="distance" id="distancia" aria-live="polite"></p>
+        </div>
+
+        <iframe id="mapa" title="Mapa con la ubicación de la tienda" loading="lazy"></iframe>
+      </div>
+
+      <form class="contact" id="form-contacto">
+        <h3>Escríbenos</h3>
+        <label>Nombre
+          <input type="text" name="nombre" required minlength="2" autocomplete="name">
+        </label>
+        <label>Correo
+          <input type="email" name="correo" required autocomplete="email">
+        </label>
+        <label>Mensaje
+          <textarea name="mensaje" rows="4" required minlength="10"></textarea>
+        </label>
+        <button class="btn btn-dark" type="submit">Enviar mensaje</button>
+        <p class="form-status" id="estado-contacto" aria-live="polite"></p>
+      </form>
+    </section>
+
   </main>
 
   <!-- Pie de página -->
@@ -102,7 +134,7 @@
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="catalogo.html">Catálogo</a></li>
-          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="index.html#visitanos">Ubicación y contacto</a></li>
         </ul>
       </div>
       <div>

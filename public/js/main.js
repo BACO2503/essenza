@@ -134,8 +134,99 @@ function iniciarCarrusel(pista) {
   dibujarPuntos();
 }
 
+// ---------- Ubicación y contacto (solo en Inicio) ----------
+let tienda = null; // datos de la tienda, leídos de data/tienda.xml
+
+// Lee tienda.xml con XMLHttpRequest y lo recorre con DOMParser
+function cargarTienda() {
+  const lista = document.getElementById('tienda-datos');
+  if (!lista) return; // esta página no tiene la sección
+
+  const peticion = new XMLHttpRequest();
+  peticion.open('GET', 'data/tienda.xml');
+  peticion.onload = () => {
+    if (peticion.status !== 200) return mostrarErrorTienda(lista);
+
+    const xml = new DOMParser().parseFromString(peticion.responseText, 'application/xml');
+    const dato = nombre => xml.getElementsByTagName(nombre)[0].textContent;
+
+    tienda = {
+      latitud: parseFloat(dato('latitud')),
+      longitud: parseFloat(dato('longitud'))
+    };
+
+    lista.innerHTML = `
+      <dt>Dirección</dt><dd>${dato('direccion')}, ${dato('ciudad')}</dd>
+      <dt>Horario</dt><dd>${dato('horario')}</dd>
+      <dt>Teléfono</dt><dd>${dato('telefono')}</dd>
+      <dt>Correo</dt><dd>${dato('correo')}</dd>`;
+
+    // Mapa de OpenStreetMap centrado en la tienda
+    const d = 0.004;
+    const caja = [tienda.longitud - d, tienda.latitud - d, tienda.longitud + d, tienda.latitud + d].join('%2C');
+    document.getElementById('mapa').src =
+      `https://www.openstreetmap.org/export/embed.html?bbox=${caja}&layer=mapnik&marker=${tienda.latitud}%2C${tienda.longitud}`;
+  };
+  peticion.onerror = () => mostrarErrorTienda(lista);
+  peticion.send();
+}
+
+function mostrarErrorTienda(lista) {
+  lista.innerHTML = '<dt>Dirección</dt><dd>No se pudieron cargar los datos de la tienda.</dd>';
+}
+
+// Distancia en kilómetros entre dos coordenadas (fórmula de Haversine)
+function distanciaKm(lat1, lon1, lat2, lon2) {
+  const rad = grados => grados * Math.PI / 180;
+  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+            Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function iniciarDistancia() {
+  const boton = document.getElementById('btn-distancia');
+  const salida = document.getElementById('distancia');
+  if (!boton) return;
+
+  boton.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      salida.textContent = 'Tu navegador no permite obtener la ubicación.';
+      return;
+    }
+    if (!tienda) {
+      salida.textContent = 'Los datos de la tienda aún no se cargan.';
+      return;
+    }
+    salida.textContent = 'Obteniendo tu ubicación…';
+    navigator.geolocation.getCurrentPosition(
+      posicion => {
+        const km = distanciaKm(posicion.coords.latitude, posicion.coords.longitude, tienda.latitud, tienda.longitud);
+        salida.textContent = `Estás a ${km.toFixed(1)} km de la tienda.`;
+      },
+      () => { salida.textContent = 'No pudimos obtener tu ubicación. Revisa el permiso del navegador.'; }
+    );
+  });
+}
+
+// Formulario de contacto: el navegador valida los campos; el envío es una simulación
+function iniciarContacto() {
+  const formulario = document.getElementById('form-contacto');
+  if (!formulario) return;
+
+  formulario.addEventListener('submit', evento => {
+    evento.preventDefault(); // no se envía a ningún servidor
+    const nombre = formulario.elements.nombre.value.trim();
+    document.getElementById('estado-contacto').textContent =
+      `Gracias, ${nombre}. Tu mensaje fue enviado (simulación).`;
+    formulario.reset();
+  });
+}
+
 // ---------- Inicio ----------
 document.addEventListener('DOMContentLoaded', () => {
   actualizarContador();
   cargarDestacados();
+  cargarTienda();
+  iniciarDistancia();
+  iniciarContacto();
 });

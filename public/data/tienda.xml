@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Datos provisionales de la tienda: cambiar por los reales -->
+<tienda>
+  <nombre>Essenza Centro</nombre>
+  <direccion>Av. Principal 123, Col. Centro</direccion>
+  <ciudad>Ciudad de México</ciudad>
+  <telefono>55 1234 5678</telefono>
+  <correo>contacto@essenza.example</correo>
+  <horario>Lunes a sábado, de 10:00 a 20:00</horario>
+  <latitud>19.4326</latitud>
+  <longitud>-99.1332</longitud>
+</tienda>
