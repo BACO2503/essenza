@@ -35,7 +35,14 @@ app.use((error, req, res, next) => {
   res.status(estado).json({ error: estado === 400 ? 'Los datos enviados no son válidos' : 'Error del servidor' });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, (error) => {
+  // En Express 5, si el puerto ya está ocupado el error llega aquí en vez de lanzarse
+  if (error) {
+    console.error(error.code === 'EADDRINUSE'
+      ? `El puerto ${PORT} ya está en uso: probablemente Essenza ya está corriendo en otra terminal.`
+      : `No se pudo iniciar el servidor: ${error.message}`);
+    process.exit(1);
+  }
   console.log(`Essenza en http://localhost:${PORT}`);
   if (!process.env.MONGODB_URI) {
     console.warn('Aviso: falta MONGODB_URI en .env, la API no tendrá base de datos.');
