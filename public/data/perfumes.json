@@ -1,0 +1,350 @@
+[
+  {
+    "id": 1,
+    "nombre": "Noche Ámbar",
+    "marca": "Marca A",
+    "genero": "hombre",
+    "familia": "Amaderado",
+    "precio": 890,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Ámbar",
+        "Cedro"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "descripcion": "Un aroma cálido y envolvente para las noches largas.",
+    "color": "#FBE4EC",
+    "destacado": true
+  },
+  {
+    "id": 2,
+    "nombre": "Cedro Azul",
+    "marca": "Marca B",
+    "genero": "hombre",
+    "familia": "Fresco",
+    "precio": 1150,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Limón",
+        "Menta"
+      ],
+      "corazon": [
+        "Cedro",
+        "Lavanda"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Madera blanca"
+      ]
+    },
+    "descripcion": "Fresco y limpio, con un fondo de madera suave.",
+    "color": "#E1F0FA",
+    "destacado": true
+  },
+  {
+    "id": 3,
+    "nombre": "Flor de Luna",
+    "marca": "Marca A",
+    "genero": "mujer",
+    "familia": "Floral",
+    "precio": 1290,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pera",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Peonía"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "descripcion": "Un floral luminoso con un toque cremoso al final.",
+    "color": "#ECE6F6",
+    "destacado": true
+  },
+  {
+    "id": 4,
+    "nombre": "Bruma Salvia",
+    "marca": "Marca C",
+    "genero": "hombre",
+    "familia": "Aromático",
+    "precio": 980,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Salvia",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Geranio",
+        "Romero"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Cuero"
+      ]
+    },
+    "descripcion": "Hierbas frescas sobre un fondo cálido de haba tonka.",
+    "color": "#E3F4EE",
+    "destacado": true
+  },
+  {
+    "id": 5,
+    "nombre": "Rosa Alba",
+    "marca": "Marca B",
+    "genero": "mujer",
+    "familia": "Floral",
+    "precio": 1340,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Iris"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "descripcion": "Rosa clara y delicada, pensada para el día.",
+    "color": "#FBE4EC",
+    "destacado": true
+  },
+  {
+    "id": 6,
+    "nombre": "Vainilla Seda",
+    "marca": "Marca C",
+    "genero": "mujer",
+    "familia": "Oriental",
+    "precio": 1190,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Canela",
+        "Naranja"
+      ],
+      "corazon": [
+        "Vainilla",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Sándalo"
+      ]
+    },
+    "descripcion": "Dulce y suave, con un fondo cremoso de vainilla.",
+    "color": "#FBE9DC",
+    "destacado": true
+  },
+  {
+    "id": 7,
+    "nombre": "Roble Negro",
+    "marca": "Marca A",
+    "genero": "hombre",
+    "familia": "Amaderado",
+    "precio": 1420,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta negra",
+        "Cítricos"
+      ],
+      "corazon": [
+        "Roble",
+        "Incienso"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Ámbar"
+      ]
+    },
+    "descripcion": "Intenso y seco, con carácter de madera ahumada.",
+    "color": "#F6EEDC",
+    "destacado": false
+  },
+  {
+    "id": 8,
+    "nombre": "Océano Frío",
+    "marca": "Marca B",
+    "genero": "hombre",
+    "familia": "Acuático",
+    "precio": 860,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Notas marinas",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Salvia",
+        "Jengibre"
+      ],
+      "fondo": [
+        "Musgo",
+        "Madera flotada"
+      ]
+    },
+    "descripcion": "Frescura marina para el uso diario.",
+    "color": "#E1F0FA",
+    "destacado": false
+  },
+  {
+    "id": 9,
+    "nombre": "Jazmín Dorado",
+    "marca": "Marca C",
+    "genero": "mujer",
+    "familia": "Floral",
+    "precio": 1260,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Neroli",
+        "Pera"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "descripcion": "Jazmín cálido con destellos dorados.",
+    "color": "#F6EEDC",
+    "destacado": false
+  },
+  {
+    "id": 10,
+    "nombre": "Té Verde",
+    "marca": "Marca A",
+    "genero": "unisex",
+    "familia": "Cítrico",
+    "precio": 790,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Té verde",
+        "Limón"
+      ],
+      "corazon": [
+        "Menta",
+        "Jengibre"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Cedro"
+      ]
+    },
+    "descripcion": "Ligero y limpio, ideal para cualquier ocasión.",
+    "color": "#E3F4EE",
+    "destacado": false
+  },
+  {
+    "id": 11,
+    "nombre": "Ciprés Blanco",
+    "marca": "Marca B",
+    "genero": "unisex",
+    "familia": "Amaderado",
+    "precio": 1080,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Ciprés",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Iris",
+        "Enebro"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "descripcion": "Madera clara y suave, de aire sereno.",
+    "color": "#ECE6F6",
+    "destacado": false
+  },
+  {
+    "id": 12,
+    "nombre": "Higo y Sal",
+    "marca": "Marca C",
+    "genero": "unisex",
+    "familia": "Gourmand",
+    "precio": 1010,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Higo",
+        "Sal marina"
+      ],
+      "corazon": [
+        "Coco",
+        "Hoja de higuera"
+      ],
+      "fondo": [
+        "Cedro",
+        "Ámbar"
+      ]
+    },
+    "descripcion": "Dulzor verde de higo con un toque salino.",
+    "color": "#FBE9DC",
+    "destacado": false
+  }
+]
