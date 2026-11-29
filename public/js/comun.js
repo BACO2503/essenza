@@ -83,11 +83,19 @@ function activarBotonesAgregar(contenedor) {
   });
 }
 
-// Descarga la lista de perfumes (la misma para todas las páginas)
+// Descarga la lista de perfumes (la misma para todas las páginas).
+// Primero se pide a la API (MongoDB). Si no responde, se usa data/perfumes.json.
 async function obtenerPerfumes() {
-  const respuesta = await fetch('data/perfumes.json');
-  if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
-  return respuesta.json();
+  try {
+    const respuesta = await fetch('/api/perfumes');
+    if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
+    return await respuesta.json();
+  } catch (error) {
+    console.warn('La API no respondió, se usan los datos de ejemplo:', error.message);
+    const respaldo = await fetch('data/perfumes.json');
+    if (!respaldo.ok) throw new Error('HTTP ' + respaldo.status);
+    return respaldo.json();
+  }
 }
 
 document.addEventListener('DOMContentLoaded', actualizarContador);
