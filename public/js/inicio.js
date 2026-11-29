@@ -1,66 +1,7 @@
 // ==========================================================
-// Essenza · Comportamiento común del sitio
+// Essenza · Página de Inicio
+// (necesita comun.js cargado antes)
 // ==========================================================
-
-// ---------- Carrito (se guarda en el navegador con localStorage) ----------
-const CLAVE_CARRITO = 'essenza_carrito';
-
-function leerCarrito() {
-  try {
-    return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function guardarCarrito(carrito) {
-  localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
-}
-
-function actualizarContador() {
-  const total = leerCarrito().reduce((suma, item) => suma + item.cantidad, 0);
-  const contador = document.getElementById('cart-count');
-  if (contador) contador.textContent = total;
-}
-
-function agregarAlCarrito(id, presentacion) {
-  const carrito = leerCarrito();
-  const existente = carrito.find(item => item.id === id && item.presentacion === presentacion);
-  if (existente) {
-    existente.cantidad += 1;
-  } else {
-    carrito.push({ id: id, presentacion: presentacion, cantidad: 1 });
-  }
-  guardarCarrito(carrito);
-  actualizarContador();
-}
-
-// ---------- Utilidades ----------
-function formatoPrecio(numero) {
-  return '$' + numero.toLocaleString('es-MX');
-}
-
-// Dibujo provisional de un frasco, mientras no haya fotografías reales
-const FRASCO_SVG = `
-  <svg viewBox="0 0 100 140" aria-hidden="true">
-    <rect x="40" y="6" width="20" height="14" rx="3" fill="#141414"/>
-    <rect x="44" y="20" width="12" height="8" fill="#4A4A47"/>
-    <rect x="18" y="28" width="64" height="100" rx="14" fill="#FFFFFF" fill-opacity=".75" stroke="#141414" stroke-width="2"/>
-    <rect x="30" y="64" width="40" height="30" rx="4" fill="none" stroke="#141414" stroke-width="1.5"/>
-  </svg>`;
-
-// Crea el HTML de una tarjeta a partir de un perfume del JSON
-function crearTarjeta(perfume) {
-  return `
-    <article class="card">
-      <div class="card-img" style="background:${perfume.color}">${FRASCO_SVG}</div>
-      <span class="card-brand">${perfume.marca}</span>
-      <h3>${perfume.nombre}</h3>
-      <span class="card-price">${formatoPrecio(perfume.precio)}</span>
-      <button class="btn btn-dark btn-block" type="button" data-id="${perfume.id}" data-presentacion="${perfume.presentacion[0]}">Agregar</button>
-      <a class="card-link" href="detalle.html?id=${perfume.id}">Ver detalle</a>
-    </article>`;
-}
 
 // ---------- Destacados: carga el JSON y arma el carrusel ----------
 async function cargarDestacados() {
@@ -68,21 +9,12 @@ async function cargarDestacados() {
   if (!pista) return; // esta página no tiene carrusel
 
   try {
-    const respuesta = await fetch('data/perfumes.json');
-    if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
-    const perfumes = await respuesta.json();
+    const perfumes = await obtenerPerfumes();
 
     const destacados = perfumes.filter(p => p.destacado);
     pista.innerHTML = destacados.map(crearTarjeta).join('');
 
-    // Botones "Agregar" de las tarjetas
-    pista.addEventListener('click', evento => {
-      const boton = evento.target.closest('button[data-id]');
-      if (!boton) return;
-      agregarAlCarrito(Number(boton.dataset.id), Number(boton.dataset.presentacion));
-      boton.textContent = 'Agregado ✓';
-      setTimeout(() => { boton.textContent = 'Agregar'; }, 1200);
-    });
+    activarBotonesAgregar(pista);
 
     iniciarCarrusel(pista);
   } catch (error) {
@@ -222,9 +154,8 @@ function iniciarContacto() {
   });
 }
 
-// ---------- Inicio ----------
+// ---------- Arranque ----------
 document.addEventListener('DOMContentLoaded', () => {
-  actualizarContador();
   cargarDestacados();
   cargarTienda();
   iniciarDistancia();

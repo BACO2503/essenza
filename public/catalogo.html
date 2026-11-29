@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | Essenza</title>
+  <meta name="description" content="Catálogo de perfumes para hombre y mujer con filtros, búsqueda y orden.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/catalogo.js" defer></script>
+</head>
+<body>
+
+  <!-- Encabezado y navegación (igual que en Inicio) -->
+  <header class="site-header">
+    <a class="logo" href="index.html">ESSENZA</a>
+
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
+    </nav>
+
+    <form class="search" action="catalogo.html" method="get" role="search">
+      <input type="search" name="q" id="q-encabezado" placeholder="Buscar perfume" aria-label="Buscar perfume">
+    </form>
+
+    <a class="btn btn-dark" href="carrito.html">Carrito (<span id="cart-count">0</span>)</a>
+  </header>
+
+  <main class="page">
+
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a> &gt; <span aria-current="page">Catálogo</span>
+    </nav>
+
+    <h1 class="page-title">Catálogo de perfumes</h1>
+
+    <div class="catalog-layout">
+
+      <!-- Filtros -->
+      <aside class="filters" aria-label="Filtros">
+        <form id="filtros">
+          <h2>Filtros</h2>
+
+          <fieldset>
+            <legend>Género</legend>
+            <label class="check"><input type="checkbox" name="genero" value="hombre"> Hombre</label>
+            <label class="check"><input type="checkbox" name="genero" value="mujer"> Mujer</label>
+            <label class="check"><input type="checkbox" name="genero" value="unisex"> Unisex</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Precio</legend>
+            <div class="price-range">
+              <input type="number" id="precio-min" min="0" step="50" placeholder="Mín" aria-label="Precio mínimo">
+              <input type="number" id="precio-max" min="0" step="50" placeholder="Máx" aria-label="Precio máximo">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Familia olfativa</legend>
+            <div id="familias"></div>
+          </fieldset>
+
+          <button class="btn btn-light btn-block" id="limpiar" type="button">Limpiar filtros</button>
+        </form>
+      </aside>
+
+      <!-- Resultados -->
+      <section class="results" aria-label="Resultados">
+
+        <div class="toolbar">
+          <input type="search" id="busqueda" placeholder="Buscar por nombre o marca" aria-label="Buscar por nombre o marca">
+          <button class="btn btn-light" id="voz" type="button" hidden>Voz</button>
+          <label class="sort">
+            <span class="visually-hidden">Ordenar por</span>
+            <select id="orden">
+              <option value="nombre">Ordenar: nombre</option>
+              <option value="precio-asc">Ordenar: precio menor</option>
+              <option value="precio-desc">Ordenar: precio mayor</option>
+            </select>
+          </label>
+          <p class="count" id="conteo" aria-live="polite"></p>
+        </div>
+
+        <div class="grid-cards" id="lista">
+          <p class="msg">Cargando perfumes…</p>
+        </div>
+
+        <nav class="pagination" id="paginacion" aria-label="Páginas del catálogo"></nav>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <strong>ESSENZA</strong>
+        <p>Catálogo de perfumes<br>para hombre y mujer.</p>
+      </div>
+      <div>
+        <strong>Enlaces</strong>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="index.html#visitanos">Ubicación y contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Marcas</strong>
+        <ul>
+          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca A</a></li>
+          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca B</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Essenza · Proyecto de Programación Web</p>
+  </footer>
+
+</body>
+</html>

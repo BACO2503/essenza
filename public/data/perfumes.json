@@ -26,7 +26,8 @@
     },
     "descripcion": "Un aroma cálido y envolvente para las noches largas.",
     "color": "#FBE4EC",
-    "destacado": true
+    "destacado": true,
+    "nuevo": true
   },
   {
     "id": 2,
@@ -55,7 +56,8 @@
     },
     "descripcion": "Fresco y limpio, con un fondo de madera suave.",
     "color": "#E1F0FA",
-    "destacado": true
+    "destacado": true,
+    "nuevo": false
   },
   {
     "id": 3,
@@ -84,7 +86,8 @@
     },
     "descripcion": "Un floral luminoso con un toque cremoso al final.",
     "color": "#ECE6F6",
-    "destacado": true
+    "destacado": true,
+    "nuevo": false
   },
   {
     "id": 4,
@@ -113,7 +116,8 @@
     },
     "descripcion": "Hierbas frescas sobre un fondo cálido de haba tonka.",
     "color": "#E3F4EE",
-    "destacado": true
+    "destacado": true,
+    "nuevo": false
   },
   {
     "id": 5,
@@ -142,7 +146,8 @@
     },
     "descripcion": "Rosa clara y delicada, pensada para el día.",
     "color": "#FBE4EC",
-    "destacado": true
+    "destacado": true,
+    "nuevo": true
   },
   {
     "id": 6,
@@ -171,7 +176,8 @@
     },
     "descripcion": "Dulce y suave, con un fondo cremoso de vainilla.",
     "color": "#FBE9DC",
-    "destacado": true
+    "destacado": true,
+    "nuevo": false
   },
   {
     "id": 7,
@@ -200,7 +206,8 @@
     },
     "descripcion": "Intenso y seco, con carácter de madera ahumada.",
     "color": "#F6EEDC",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
   },
   {
     "id": 8,
@@ -229,7 +236,8 @@
     },
     "descripcion": "Frescura marina para el uso diario.",
     "color": "#E1F0FA",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
   },
   {
     "id": 9,
@@ -258,7 +266,8 @@
     },
     "descripcion": "Jazmín cálido con destellos dorados.",
     "color": "#F6EEDC",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
   },
   {
     "id": 10,
@@ -287,7 +296,8 @@
     },
     "descripcion": "Ligero y limpio, ideal para cualquier ocasión.",
     "color": "#E3F4EE",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
   },
   {
     "id": 11,
@@ -316,7 +326,8 @@
     },
     "descripcion": "Madera clara y suave, de aire sereno.",
     "color": "#ECE6F6",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
   },
   {
     "id": 12,
@@ -345,6 +356,367 @@
     },
     "descripcion": "Dulzor verde de higo con un toque salino.",
     "color": "#FBE9DC",
-    "destacado": false
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 13,
+    "nombre": "Brisa Cítrica",
+    "marca": "Marca A",
+    "genero": "unisex",
+    "familia": "Cítrico",
+    "precio": 760,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Limón",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Neroli",
+        "Menta"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Cedro"
+      ]
+    },
+    "descripcion": "Chispa cítrica y ligera para todos los días.",
+    "color": "#F6EEDC",
+    "destacado": false,
+    "nuevo": true
+  },
+  {
+    "id": 14,
+    "nombre": "Vetiver Negro",
+    "marca": "Marca A",
+    "genero": "hombre",
+    "familia": "Amaderado",
+    "precio": 1050,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Vetiver",
+        "Geranio"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Musgo"
+      ]
+    },
+    "descripcion": "Vetiver profundo con un toque terroso.",
+    "color": "#ECE6F6",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 15,
+    "nombre": "Madera Oscura",
+    "marca": "Marca B",
+    "genero": "hombre",
+    "familia": "Amaderado",
+    "precio": 1380,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Cedro",
+        "Cuero"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Roble"
+      ]
+    },
+    "descripcion": "Madera cálida y seria, para la noche.",
+    "color": "#E3F4EE",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 16,
+    "nombre": "Sal Marina",
+    "marca": "Marca C",
+    "genero": "unisex",
+    "familia": "Acuático",
+    "precio": 820,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Notas marinas",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Salvia",
+        "Algas"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Madera flotada"
+      ]
+    },
+    "descripcion": "Brisa de mar con un fondo limpio.",
+    "color": "#E1F0FA",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 17,
+    "nombre": "Vainilla Café",
+    "marca": "Marca A",
+    "genero": "mujer",
+    "familia": "Gourmand",
+    "precio": 1180,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Café",
+        "Canela"
+      ],
+      "corazon": [
+        "Vainilla",
+        "Praliné"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Sándalo"
+      ]
+    },
+    "descripcion": "Dulce y tostado, como una taza recién hecha.",
+    "color": "#FBE9DC",
+    "destacado": false,
+    "nuevo": true
+  },
+  {
+    "id": 18,
+    "nombre": "Iris Blanco",
+    "marca": "Marca B",
+    "genero": "mujer",
+    "familia": "Floral",
+    "precio": 1260,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pera",
+        "Aldehídos"
+      ],
+      "corazon": [
+        "Iris",
+        "Lirio"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Vetiver"
+      ]
+    },
+    "descripcion": "Floral empolvado, elegante y sereno.",
+    "color": "#FBE4EC",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 19,
+    "nombre": "Cuero y Tabaco",
+    "marca": "Marca C",
+    "genero": "hombre",
+    "familia": "Oriental",
+    "precio": 1500,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Ron"
+      ],
+      "corazon": [
+        "Tabaco",
+        "Cuero"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar"
+      ]
+    },
+    "descripcion": "Oriental envolvente de carácter fuerte.",
+    "color": "#F6EEDC",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 20,
+    "nombre": "Lirio Nocturno",
+    "marca": "Marca A",
+    "genero": "mujer",
+    "familia": "Floral",
+    "precio": 1310,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Pera"
+      ],
+      "corazon": [
+        "Lirio",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "descripcion": "Flores blancas que se abren al caer la tarde.",
+    "color": "#ECE6F6",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 21,
+    "nombre": "Naranja Amarga",
+    "marca": "Marca B",
+    "genero": "unisex",
+    "familia": "Cítrico",
+    "precio": 840,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Naranja amarga",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Neroli",
+        "Té negro"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle"
+      ]
+    },
+    "descripcion": "Cítrico seco con un final amaderado.",
+    "color": "#FBE9DC",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 22,
+    "nombre": "Sándalo Suave",
+    "marca": "Marca C",
+    "genero": "mujer",
+    "familia": "Oriental",
+    "precio": 1230,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Naranja"
+      ],
+      "corazon": [
+        "Sándalo",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Benjuí"
+      ]
+    },
+    "descripcion": "Cremoso y cálido, de textura suave.",
+    "color": "#FBE4EC",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 23,
+    "nombre": "Hierba Luna",
+    "marca": "Marca A",
+    "genero": "hombre",
+    "familia": "Fresco",
+    "precio": 890,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Menta",
+        "Manzana verde"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Salvia"
+      ],
+      "fondo": [
+        "Cedro",
+        "Musgo"
+      ]
+    },
+    "descripcion": "Hierbas frescas y aire de montaña.",
+    "color": "#E3F4EE",
+    "destacado": false,
+    "nuevo": false
+  },
+  {
+    "id": 24,
+    "nombre": "Ámbar Gris",
+    "marca": "Marca B",
+    "genero": "unisex",
+    "familia": "Oriental",
+    "precio": 1460,
+    "presentacion": [
+      50,
+      100
+    ],
+    "notas": {
+      "salida": [
+        "Pimienta",
+        "Incienso"
+      ],
+      "corazon": [
+        "Ámbar",
+        "Iris"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "descripcion": "Ámbar mineral con un fondo muy persistente.",
+    "color": "#E1F0FA",
+    "destacado": false,
+    "nuevo": true
   }
 ]
