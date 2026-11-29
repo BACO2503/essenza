@@ -81,11 +81,27 @@ const FRASCO_SVG = `
     <rect x="30" y="64" width="40" height="30" rx="4" fill="none" stroke="#141414" stroke-width="1.5"/>
   </svg>`;
 
+// ---------- Fotos de los perfumes ----------
+// Las fotos están en public/img/perfumes/ y se llaman como el id del perfume:
+//   7.jpg = foto principal · 7-2.jpg y 7-3.jpg = fotos extra de la galería
+// Si una foto no existe, el navegador la reemplaza por el frasco dibujado.
+function rutaFoto(perfume, numero = 1) {
+  return `img/perfumes/${perfume.id}${numero === 1 ? '' : '-' + numero}.jpg`;
+}
+
+function fotoOFrasco(perfume, numero = 1) {
+  return `<img class="foto" src="${rutaFoto(perfume, numero)}" alt="" loading="lazy" onerror="ponerFrasco(this)">`;
+}
+
+function ponerFrasco(imagen) {
+  imagen.outerHTML = FRASCO_SVG;
+}
+
 // Crea el HTML de una tarjeta a partir de un perfume del JSON
 function crearTarjeta(perfume) {
   return `
     <article class="card">
-      <div class="card-img" style="background:${perfume.color}">${FRASCO_SVG}</div>
+      <div class="card-img" style="background:${perfume.color}">${fotoOFrasco(perfume)}</div>
       <span class="card-brand">${perfume.marca}${perfume.nuevo ? ' · <span class="badge">Nuevo</span>' : ''}</span>
       <h3>${perfume.nombre}</h3>
       <span class="card-price">${formatoPrecio(perfume.precio)}</span>

@@ -1,0 +1,11 @@
+FOTOS DE LOS PERFUMES
+=====================
+Pon aquí las fotos, en formato .jpg, con el id del perfume como nombre:
+
+  7.jpg     foto principal del perfume con id 7
+  7-2.jpg   segunda foto (opcional)
+  7-3.jpg   tercera foto (opcional)
+
+Si un perfume no tiene foto, el sitio muestra un frasco dibujado.
+Recomendado: cuadradas, 800 x 800 px, menos de 200 KB cada una.
+El id de cada perfume está en public/data/perfumes.json.

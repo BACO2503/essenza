@@ -53,7 +53,7 @@ function dibujarFila(linea) {
     <tr data-id="${p.id}" data-presentacion="${linea.presentacion}">
       <td data-label="Producto">
         <a class="cart-product" href="detalle.html?id=${p.id}">
-          <span class="cart-thumb" style="background:${p.color}">${FRASCO_SVG}</span>
+          <span class="cart-thumb" style="background:${p.color}">${fotoOFrasco(p)}</span>
           <span><strong>${p.nombre}</strong><br><span class="cart-brand">${p.marca}</span></span>
         </a>
       </td>

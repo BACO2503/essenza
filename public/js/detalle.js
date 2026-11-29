@@ -21,7 +21,7 @@ function listaDeNotas(notas) {
 function crearTarjetaMini(perfume) {
   return `
     <a class="card card-mini" href="detalle.html?id=${perfume.id}">
-      <div class="card-img" style="background:${perfume.color}">${FRASCO_SVG}</div>
+      <div class="card-img" style="background:${perfume.color}">${fotoOFrasco(perfume)}</div>
       <h3>${perfume.nombre}</h3>
       <span class="card-price">${formatoPrecio(perfume.precio)}</span>
     </a>`;
@@ -54,13 +54,13 @@ function dibujarDetalle(p, todos) {
     <section class="product">
 
       <div class="gallery">
-        <div class="gallery-main" id="imagen-principal" style="background:${variantes[0]}" role="img" aria-label="Frasco de ${p.nombre}">
-          ${FRASCO_SVG}
+        <div class="gallery-main" id="imagen-principal" style="background:${variantes[0]}" role="img" aria-label="Foto de ${p.nombre}">
+          ${fotoOFrasco(p, 1)}
         </div>
         <div class="gallery-thumbs">
           ${variantes.map((color, i) => `
             <button type="button" class="thumb ${i === 0 ? 'active' : ''}" data-color="${color}" style="background:${color}" aria-label="Ver imagen ${i + 1}" aria-pressed="${i === 0}">
-              ${FRASCO_SVG}
+              ${fotoOFrasco(p, i + 1)}
             </button>`).join('')}
         </div>
       </div>
@@ -147,6 +147,7 @@ function activarGaleria() {
   contenedor.querySelectorAll('.thumb').forEach(miniatura => {
     miniatura.addEventListener('click', () => {
       principal.style.background = miniatura.dataset.color;
+      principal.innerHTML = miniatura.innerHTML;   // la misma foto (o frasco) en grande
       contenedor.querySelectorAll('.thumb').forEach(m => {
         const activa = m === miniatura;
         m.classList.toggle('active', activa);
