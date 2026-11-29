@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito | Essenza</title>
+  <meta name="description" content="Revisa tu carrito de Essenza, captura tus datos y confirma tu pedido simulado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/comun.js" defer></script>
+  <script src="js/carrito.js" defer></script>
+</head>
+<body>
+
+  <!-- Encabezado y navegación (igual que en las demás vistas) -->
+  <header class="site-header">
+    <a class="logo" href="index.html">ESSENZA</a>
+
+    <nav class="main-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+    </nav>
+
+    <form class="search" action="catalogo.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Buscar perfume" aria-label="Buscar perfume">
+    </form>
+
+    <a class="btn btn-dark" href="carrito.html" aria-current="page">Carrito (<span id="cart-count">0</span>)</a>
+  </header>
+
+  <main class="page">
+
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a> &gt; <span aria-current="page">Carrito</span>
+    </nav>
+
+    <h1 class="page-title">Carrito de compras</h1>
+
+    <p id="carrito-msg" class="msg">Cargando carrito…</p>
+
+    <!-- Carrito vacío -->
+    <div id="carrito-vacio" class="empty" hidden>
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega algún perfume del catálogo para armar tu pedido.</p>
+      <a class="btn btn-dark" href="catalogo.html">Ir al catálogo</a>
+    </div>
+
+    <!-- Carrito con productos -->
+    <div id="carrito-contenido" class="cart-layout" hidden>
+
+      <div class="cart-main">
+
+        <section aria-labelledby="titulo-productos">
+          <h2 id="titulo-productos" class="visually-hidden">Productos del carrito</h2>
+          <p id="aviso-quitados" class="notice" role="status" hidden></p>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Presentación</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Subtotal</th>
+                <th scope="col"><span class="visually-hidden">Quitar</span></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-carrito"></tbody>
+          </table>
+        </section>
+
+        <section aria-labelledby="titulo-datos">
+          <h2 id="titulo-datos" class="section-title">Datos del pedido</h2>
+          <form id="form-pedido" class="order-form">
+            <label>Nombre completo
+              <input type="text" name="cliente" required minlength="3" maxlength="80" autocomplete="name">
+            </label>
+            <label>Correo electrónico
+              <input type="email" name="correo" required maxlength="100" autocomplete="email">
+            </label>
+            <label>Teléfono (10 dígitos)
+              <input type="tel" name="telefono" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+                     title="Escribe los 10 dígitos, sin espacios ni guiones" autocomplete="tel-national">
+            </label>
+            <label>Dirección de entrega
+              <input type="text" name="direccion" required minlength="5" maxlength="200" autocomplete="street-address">
+            </label>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- Resumen del pedido -->
+      <aside class="summary" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen</h2>
+
+        <div class="coupon">
+          <label for="codigo">Código de descuento</label>
+          <div class="coupon-row">
+            <input type="text" id="codigo" autocomplete="off" spellcheck="false" aria-describedby="codigo-msg">
+            <button type="button" id="btn-codigo" class="btn btn-light">Aplicar</button>
+          </div>
+          <p id="codigo-msg" class="form-status" role="status"></p>
+        </div>
+
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="res-subtotal">$0.00</dd></div>
+          <div id="fila-descuento" hidden><dt>Descuento (10%)</dt><dd id="res-descuento">-$0.00</dd></div>
+          <div><dt>IVA (16%)</dt><dd id="res-iva">$0.00</dd></div>
+          <div class="total"><dt>Total</dt><dd id="res-total">$0.00</dd></div>
+        </dl>
+
+        <p id="pedido-estado" class="form-status error" role="alert"></p>
+
+        <button type="submit" form="form-pedido" id="btn-confirmar" class="btn btn-dark btn-block">Confirmar pedido</button>
+        <button type="button" id="btn-vaciar" class="btn btn-light btn-block">Vaciar carrito</button>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Ventana de pedido confirmado -->
+  <dialog id="modal-pedido" class="modal" aria-labelledby="modal-titulo">
+    <h2 id="modal-titulo">Pedido confirmado</h2>
+    <p>Número de pedido: <strong id="modal-numero"></strong></p>
+    <p id="modal-total" class="modal-total"></p>
+    <p class="modal-note">Esta compra es una simulación: no se realiza ningún cobro. Así viaja el pedido que se guardó:</p>
+
+    <div class="tabs" role="tablist" aria-label="Formato del pedido">
+      <button type="button" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="true" class="active">JSON</button>
+      <button type="button" role="tab" id="tab-xml" aria-controls="panel-xml" aria-selected="false" tabindex="-1">XML</button>
+    </div>
+    <div role="tabpanel" id="panel-json" aria-labelledby="tab-json"><pre class="code" tabindex="0"><code id="codigo-json"></code></pre></div>
+    <div role="tabpanel" id="panel-xml" aria-labelledby="tab-xml" hidden><pre class="code" tabindex="0"><code id="codigo-xml"></code></pre></div>
+
+    <div class="modal-actions">
+      <a class="btn btn-dark" href="catalogo.html">Seguir comprando</a>
+    </div>
+  </dialog>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <strong>ESSENZA</strong>
+        <p>Catálogo de perfumes<br>para hombre y mujer.</p>
+      </div>
+      <div>
+        <strong>Enlaces</strong>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="index.html#visitanos">Ubicación y contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Marcas</strong>
+        <ul>
+          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca A</a></li>
+          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca B</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Essenza · Proyecto de Programación Web</p>
+  </footer>
+
+</body>
+</html>

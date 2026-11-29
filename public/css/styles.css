@@ -23,6 +23,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: "Inter", Arial, sans-serif;
@@ -435,6 +437,149 @@ img, video, svg { max-width: 100%; display: block; }
 .card-mini h3 { font-size: 17px; }
 .card-mini .card-price { margin: 2px 0 0; font-size: 16px; }
 
+/* ---------- Carrito y pedido ---------- */
+.empty {
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--gris-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.empty h2 { font-size: 26px; margin-bottom: 8px; }
+.empty p { margin: 0 0 20px; }
+
+.cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+.cart-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; min-width: 0; }
+.section-title { font-size: 26px; margin-bottom: 16px; }
+
+.notice {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.cart-table { width: 100%; border-collapse: collapse; }
+.cart-table th {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--negro);
+  font-size: 14px;
+  text-align: left;
+  color: var(--negro);
+}
+.cart-table td { padding: 14px 12px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.cart-product { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.cart-thumb {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+}
+.cart-thumb svg { height: 80%; width: auto; }
+.cart-product strong { color: var(--negro); }
+.cart-brand { font-size: 13px; }
+.cart-qty {
+  width: 72px;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--negro);
+}
+.link-btn {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--negro);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.order-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; }
+.order-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--negro); }
+.order-form label:last-child { grid-column: 1 / -1; }
+.order-form input,
+.coupon input {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--negro);
+  background: var(--blanco);
+}
+.order-form input:user-invalid { border-color: #b3261e; }
+.order-form input:focus-visible, .coupon input:focus-visible, .cart-qty:focus-visible,
+.link-btn:focus-visible, .tabs button:focus-visible, .code:focus-visible {
+  outline: 2px solid var(--negro);
+  outline-offset: 2px;
+}
+
+.summary {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 24px;
+  background: var(--gris-1);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.summary h2 { font-size: 24px; }
+.coupon { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.coupon label { font-size: 14px; font-weight: 600; color: var(--negro); }
+.coupon-row { display: flex; gap: 8px; }
+.coupon-row input { flex: 1; text-transform: uppercase; }
+.totals { margin: 0; }
+.totals div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.totals dt, .totals dd { margin: 0; }
+.totals .total { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 20px; font-weight: 700; color: var(--negro); }
+.form-status.ok { color: #1b6b3a; }
+.form-status.error { color: #b3261e; }
+.summary .form-status { min-height: 0; }
+
+/* Ventana "Pedido confirmado" */
+.modal {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 28px;
+  border: 1px solid var(--negro);
+  border-radius: var(--radio);
+  color: var(--texto);
+}
+.modal::backdrop { background: rgba(20, 20, 20, .55); }
+.modal h2 { font-size: 30px; margin-bottom: 8px; }
+.modal p { margin: 6px 0; }
+.modal strong { color: var(--negro); }
+.modal-total { font-size: 18px; color: var(--negro); }
+.modal-note { font-size: 14px; }
+.modal .tabs { margin: 12px 0 0; }
+.code {
+  max-height: 260px;
+  margin: 12px 0 0;
+  padding: 14px;
+  overflow: auto;
+  background: var(--gris-1);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--negro);
+}
+.modal-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+
 /* ---------- Pie de página ---------- */
 .site-footer { background: var(--gris-1); border-top: 1px solid var(--borde); padding: 32px; }
 .footer-grid {
@@ -462,6 +607,8 @@ img, video, svg { max-width: 100%; display: block; }
 }
 
 @media (max-width: 900px) {
+  .cart-layout { grid-template-columns: minmax(0, 1fr); }
+  .summary { position: static; }
   .catalog-layout { grid-template-columns: 1fr; }
   .product { grid-template-columns: 1fr; gap: 24px; }
   .hero { grid-template-columns: 1fr; padding: 32px 20px; }
@@ -472,6 +619,13 @@ img, video, svg { max-width: 100%; display: block; }
 }
 
 @media (max-width: 640px) {
+  .order-form { grid-template-columns: 1fr; }
+  .cart-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cart-table, .cart-table tbody, .cart-table tr, .cart-table td { display: block; width: 100%; }
+  .cart-table tr { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+  .cart-table td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border: 0; }
+  .cart-table td[data-label]:not([data-label=""])::before { content: attr(data-label); font-size: 13px; font-weight: 600; color: var(--negro); }
+  .cart-table td:first-child { display: block; }
   .page { padding: 16px; }
   .page-title { font-size: 30px; }
   .grid-cards, .related-grid, .notes-grid { grid-template-columns: 1fr; }

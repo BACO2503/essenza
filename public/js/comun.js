@@ -50,6 +50,28 @@ function precioPorPresentacion(perfume, ml) {
   return Math.round(perfume.precio * factor / 10) * 10; // redondeado a decenas
 }
 
+// Formato con dos decimales para el resumen del pedido: $1,234.50
+function formatoMoneda(numero) {
+  return '$' + numero.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Reglas del resumen (el servidor usa las mismas en lib/precios.js y vuelve a calcular)
+const TASA_IVA = 0.16;
+const TASA_DESCUENTO = 0.10;
+const CODIGO_DESCUENTO = 'ESSENZA10';
+
+function codigoValido(codigo) {
+  return String(codigo || '').trim().toUpperCase() === CODIGO_DESCUENTO;
+}
+
+function calcularResumen(subtotal, conDescuento) {
+  const redondear = numero => Math.round(numero * 100) / 100;
+  const descuento = conDescuento ? redondear(subtotal * TASA_DESCUENTO) : 0;
+  const iva = redondear((subtotal - descuento) * TASA_IVA);
+  const total = redondear(subtotal - descuento + iva);
+  return { subtotal: redondear(subtotal), descuento, iva, total };
+}
+
 // Dibujo provisional de un frasco, mientras no haya fotografías reales
 const FRASCO_SVG = `
   <svg viewBox="0 0 100 140" aria-hidden="true">

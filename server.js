@@ -12,13 +12,28 @@ try {
 const express = require('express');
 const path = require('path');
 const rutasPerfumes = require('./routes/perfumes');
+const rutasPedidos = require('./routes/pedidos');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());                        // permite leer JSON en las peticiones
 app.use('/api/perfumes', rutasPerfumes);        // API: lista de perfumes
+app.use('/api/pedidos', rutasPedidos);          // API: guardar pedidos
+
+// Cualquier otra dirección /api/... no existe: responde en JSON, no en HTML
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Ruta de la API no encontrada' });
+});
+
 app.use(express.static(path.join(__dirname, 'public'))); // páginas, CSS y JS
+
+// Errores de la API (por ejemplo, un JSON mal formado) también en JSON
+app.use((error, req, res, next) => {
+  if (!req.path.startsWith('/api')) return next(error);
+  const estado = error.status || 500;
+  res.status(estado).json({ error: estado === 400 ? 'Los datos enviados no son válidos' : 'Error del servidor' });
+});
 
 app.listen(PORT, () => {
   console.log(`Essenza en http://localhost:${PORT}`);
