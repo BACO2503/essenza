@@ -1,33 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Essenza | Catálogo de perfumes</title>
-  <meta name="description" content="Catálogo de perfumes para hombre y mujer.">
+  <meta name="description" content="Catálogo de perfumes para hombre, mujer y unisex con compra simulada en línea.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/comun.js" defer></script>
-  <script src="js/inicio.js" defer></script>
 </head>
 <body>
 
-  <!-- Encabezado y navegación (se repite en todas las vistas) -->
+  <!-- Encabezado con navegación, buscador y acceso al carrito -->
   <header class="site-header">
     <a class="logo" href="index.html">ESSENZA</a>
-
     <nav class="main-nav" aria-label="Principal">
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="catalogo.html">Catálogo</a>
     </nav>
-
-    <form class="search" action="catalogo.html" method="get" role="search">
-      <input type="search" name="q" placeholder="Buscar perfume" aria-label="Buscar perfume">
+    <form class="search" action="catalogo.html">
+      <label class="visually-hidden" for="busqueda">Buscar perfume</label>
+      <input id="busqueda" name="q" type="search" placeholder="Buscar perfume">
     </form>
-
     <a class="btn btn-dark" href="carrito.html">Carrito (<span id="cart-count">0</span>)</a>
   </header>
 
@@ -43,32 +38,28 @@
           <a class="btn btn-light" href="catalogo.html?genero=mujer">Ver mujer</a>
         </div>
       </div>
-      <div class="hero-visual" role="img" aria-label="Frasco de perfume ilustrado">
-        <svg viewBox="0 0 100 140" aria-hidden="true">
-          <rect x="40" y="6" width="20" height="14" rx="3" fill="#141414"/>
-          <rect x="44" y="20" width="12" height="8" fill="#4A4A47"/>
-          <rect x="18" y="28" width="64" height="100" rx="14" fill="#FFFFFF" fill-opacity=".75" stroke="#141414" stroke-width="2"/>
-          <rect x="30" y="64" width="40" height="30" rx="4" fill="none" stroke="#141414" stroke-width="1.5"/>
-        </svg>
-      </div>
+
+     <div class="hero-visual">
+  <img src="img/perfumes/logo-essenza.jpg" alt="Logotipo Essenza">
+     </div>
     </section>
 
-    <!-- Destacados: las tarjetas se generan con JavaScript desde perfumes.json -->
-    <section class="section" aria-labelledby="t-destacados">
-      <h2 id="t-destacados">Destacados</h2>
+    <!-- Carrusel de destacados (se rellena con inicio.js desde data/perfumes.json) -->
+    <section class="section" aria-labelledby="tit-destacados">
+      <h2 id="tit-destacados">Perfumes destacados</h2>
       <div class="carousel">
-        <button class="arrow" id="prev" type="button" aria-label="Anterior">&lt;</button>
-        <div class="track" id="destacados" tabindex="0" aria-live="polite">
+        <button class="arrow" type="button" id="prev" aria-label="Anteriores">&lt;</button>
+        <div class="track" id="destacados">
           <p class="msg">Cargando perfumes…</p>
         </div>
-        <button class="arrow" id="next" type="button" aria-label="Siguiente">&gt;</button>
+        <button class="arrow" type="button" id="next" aria-label="Siguientes">&gt;</button>
       </div>
-      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="dots" id="dots"></div>
     </section>
 
-    <!-- Categorías: rejilla de 3 columnas -->
-    <section class="section" aria-labelledby="t-categorias">
-      <h2 id="t-categorias">Explora por categoría</h2>
+    <!-- Categorías -->
+    <section class="section" aria-labelledby="tit-categorias">
+      <h2 id="tit-categorias">Explora por categoría</h2>
       <div class="categories">
         <a class="category cat-hombre" href="catalogo.html?genero=hombre"><span class="btn btn-light">Hombre</span></a>
         <a class="category cat-mujer" href="catalogo.html?genero=mujer"><span class="btn btn-light">Mujer</span></a>
@@ -77,20 +68,21 @@
     </section>
 
     <!-- Video promocional -->
-    <section class="section about" aria-labelledby="t-conoce">
-      <h2 id="t-conoce">Conoce Essenza</h2>
+    <section class="section about" aria-labelledby="tit-conoce">
+      <h2 id="tit-conoce">Conoce Essenza</h2>
       <figure>
-        <video controls preload="metadata" poster="media/promo.jpg">
+        <video controls preload="metadata">
           <source src="media/promo.mp4" type="video/mp4">
+          <track kind="captions" src="media/promo.vtt" srclang="es" label="Español" default>
           Tu navegador no puede reproducir este video.
         </video>
-        <figcaption>Video promocional</figcaption>
+        <figcaption>Descubre cómo trabajamos cada fragancia de la colección.</figcaption>
       </figure>
     </section>
 
-    <!-- Ubicación y contacto de la tienda (los datos vienen de data/tienda.xml) -->
-    <section class="section visit" id="visitanos" aria-labelledby="t-visitanos">
-      <h2 id="t-visitanos">Visítanos</h2>
+    <!-- Ubicación y contacto (datos desde data/tienda.xml) -->
+    <section class="section visit" id="visitanos" aria-labelledby="tit-visitanos">
+      <h2 id="tit-visitanos">Visítanos</h2>
 
       <div class="visit-grid">
         <div class="visit-info">
@@ -98,24 +90,18 @@
           <dl id="tienda-datos">
             <dt>Dirección</dt><dd>Cargando…</dd>
           </dl>
-          <button class="btn btn-light" id="btn-distancia" type="button">¿Qué tan lejos estoy?</button>
+          <button class="btn btn-light" type="button" id="btn-distancia">Calcular distancia desde mi ubicación</button>
           <p class="distance" id="distancia" aria-live="polite"></p>
         </div>
 
-        <iframe id="mapa" title="Mapa con la ubicación de la tienda" loading="lazy"></iframe>
+        <iframe id="mapa" title="Ubicación de la tienda Essenza" loading="lazy"></iframe>
       </div>
 
       <form class="contact" id="form-contacto">
-        <h3>Escríbenos</h3>
-        <label>Nombre
-          <input type="text" name="nombre" required minlength="2" autocomplete="name">
-        </label>
-        <label>Correo
-          <input type="email" name="correo" required autocomplete="email">
-        </label>
-        <label>Mensaje
-          <textarea name="mensaje" rows="4" required minlength="10"></textarea>
-        </label>
+        <h3>Contacto</h3>
+        <label>Nombre <input type="text" name="nombre" required></label>
+        <label>Correo <input type="email" name="correo" required></label>
+        <label>Mensaje <textarea name="mensaje" rows="3" required></textarea></label>
         <button class="btn btn-dark" type="submit">Enviar mensaje</button>
         <p class="form-status" id="estado-contacto" aria-live="polite"></p>
       </form>
@@ -128,26 +114,30 @@
     <div class="footer-grid">
       <div>
         <strong>ESSENZA</strong>
-        <p>Catálogo de perfumes<br>para hombre y mujer.</p>
+        <p>Perfumería en línea. Compra simulada.</p>
       </div>
       <div>
-        <strong>Enlaces</strong>
+        <strong>Catálogo</strong>
         <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="catalogo.html">Catálogo</a></li>
-          <li><a href="index.html#visitanos">Ubicación y contacto</a></li>
+          <li><a href="catalogo.html?genero=hombre">Hombre</a></li>
+          <li><a href="catalogo.html?genero=mujer">Mujer</a></li>
+          <li><a href="catalogo.html?genero=unisex">Unisex</a></li>
         </ul>
       </div>
       <div>
-        <strong>Marcas</strong>
+        <strong>Sitio</strong>
         <ul>
-          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca A</a></li>
-          <li><a href="https://www.example.com/" target="_blank" rel="noopener">Marca B</a></li>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo completo</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+          <li><a href="index.html#visitanos">Visítanos y contacto</a></li>
         </ul>
       </div>
     </div>
-    <p class="copy">© 2026 Essenza · Proyecto de Programación Web</p>
+    <p class="copy">© 2026 Essenza.</p>
   </footer>
 
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

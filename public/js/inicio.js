@@ -66,6 +66,47 @@ function iniciarCarrusel(pista) {
   dibujarPuntos();
 }
 
+// ---------- Categorías: muestra un perfume representativo de cada una ----------
+const PERFUMES_CATEGORIA = {
+  hombre: 1, // Noche Ámbar
+  mujer: 3,  // Flor de Luna
+  unisex: 10 // Té Verde
+};
+
+async function cargarCategorias() {
+  const tarjetas = document.querySelectorAll('.categories .category');
+  if (!tarjetas.length) return;
+
+  try {
+    const perfumes = await obtenerPerfumes();
+
+    tarjetas.forEach(tarjeta => {
+      let genero = '';
+      if (tarjeta.classList.contains('cat-hombre')) genero = 'hombre';
+      else if (tarjeta.classList.contains('cat-mujer')) genero = 'mujer';
+      else if (tarjeta.classList.contains('cat-unisex')) genero = 'unisex';
+
+      const idElegido = PERFUMES_CATEGORIA[genero];
+      const perfume =
+        perfumes.find(p => p.id === idElegido) ||
+        perfumes.find(p => p.genero === genero);
+
+      if (!perfume || tarjeta.querySelector('.category-bg')) return;
+
+      const img = document.createElement('img');
+      img.className = 'category-bg';
+      img.src = rutaFoto(perfume, 1);
+      img.alt = perfume.nombre;
+      img.loading = 'lazy';
+      img.onerror = () => img.remove();
+
+      tarjeta.prepend(img);
+    });
+  } catch (error) {
+    console.warn('No se pudieron cargar las imágenes de categoría:', error);
+  }
+}
+
 // ---------- Ubicación y contacto (solo en Inicio) ----------
 let tienda = null; // datos de la tienda, leídos de data/tienda.xml
 
@@ -157,6 +198,7 @@ function iniciarContacto() {
 // ---------- Arranque ----------
 document.addEventListener('DOMContentLoaded', () => {
   cargarDestacados();
+  cargarCategorias();
   cargarTienda();
   iniciarDistancia();
   iniciarContacto();
