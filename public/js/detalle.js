@@ -6,7 +6,6 @@
 const contenedor = document.getElementById('detalle');
 
 const NOMBRES_GENERO = { hombre: 'Hombre', mujer: 'Mujer', unisex: 'Unisex' };
-const COLORES = ['#FBE4EC', '#E3F4EE', '#E1F0FA', '#ECE6F6', '#FBE9DC', '#F6EEDC'];
 
 // Lee el número de perfume de la dirección: detalle.html?id=3  ->  3
 function leerId() {
@@ -40,8 +39,12 @@ function dibujarDetalle(p, todos) {
   document.title = `${p.nombre} | Essenza`;
   document.getElementById('migas-nombre').textContent = p.nombre;
 
-  // Tres colores para la galería provisional: el del perfume y dos más
-  const variantes = [p.color, ...COLORES.filter(c => c !== p.color).slice(0, 2)];
+  // Tres variantes visuales usando la foto del perfume para mostrar las 3 miniaturas
+  const variantes = [
+    { color: p.color, clase: 'foto-vista-1' },
+    { color: '#f3f1ed', clase: 'foto-vista-2' },
+    { color: '#eae4da', clase: 'foto-vista-3' }
+  ];
 
   const presentaciones = p.presentacion.map((ml, i) => `
     <label class="check">
@@ -54,13 +57,13 @@ function dibujarDetalle(p, todos) {
     <section class="product">
 
       <div class="gallery">
-        <div class="gallery-main" id="imagen-principal" style="background:${variantes[0]}" role="img" aria-label="Foto de ${p.nombre}">
+        <div class="gallery-main" id="imagen-principal" style="background:${variantes[0].color}" role="img" aria-label="Foto de ${p.nombre}">
           ${fotoOFrasco(p, 1)}
         </div>
         <div class="gallery-thumbs">
-          ${variantes.map((color, i) => `
-            <button type="button" class="thumb ${i === 0 ? 'active' : ''}" data-color="${color}" style="background:${color}" aria-label="Ver imagen ${i + 1}" aria-pressed="${i === 0}">
-              ${fotoOFrasco(p, i + 1)}
+          ${variantes.map((v, i) => `
+            <button type="button" class="thumb ${i === 0 ? 'active' : ''}" data-color="${v.color}" style="background:${v.color}" aria-label="Ver imagen ${i + 1}" aria-pressed="${i === 0}">
+              <span class="thumb-frame ${v.clase}">${fotoOFrasco(p, 1)}</span>
             </button>`).join('')}
         </div>
       </div>
@@ -147,7 +150,7 @@ function activarGaleria() {
   contenedor.querySelectorAll('.thumb').forEach(miniatura => {
     miniatura.addEventListener('click', () => {
       principal.style.background = miniatura.dataset.color;
-      principal.innerHTML = miniatura.innerHTML;   // la misma foto (o frasco) en grande
+      principal.innerHTML = miniatura.innerHTML;   // la misma foto en grande
       contenedor.querySelectorAll('.thumb').forEach(m => {
         const activa = m === miniatura;
         m.classList.toggle('active', activa);
